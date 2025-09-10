@@ -1,0 +1,42 @@
+name: CI/CD Pipeline
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+jobs:
+  build-test-deploy:
+    name: Building Application
+    runs-on: "ubuntu-latest" 
+    steps:
+      - name: Checkout
+        run: echo "Cloning...."
+      - name: Building
+        run: echo "Bulding"
+      - name: Push to ACR
+        run: echo "Pushing..."
+  cd-to-dev:
+    name: Deploy to DEV
+    needs: [build-test-deploy]
+    runs-on: "ubuntu-latest" 
+    steps:
+      - name: Deploy
+        run: echo "Deploy...."
+  cd-to-qa:
+    name: Deploy to QA
+    needs: [build-test-deploy]
+    environment: 
+      name: CD_QA 
+    runs-on: "ubuntu-latest" 
+    steps:
+      - name: Deploy
+        run: echo "Deploy...."
+  cd-to-prod:
+    name: Deploy to PROD
+    needs: [build-test-deploy]
+    environment: 
+      name: CD_PROD  
+    runs-on: "ubuntu-latest" 
+    steps:
+      - name: Deploy
+        run: echo "Deploy...."
